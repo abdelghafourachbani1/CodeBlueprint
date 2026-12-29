@@ -5,14 +5,14 @@ export interface Category {
 }
 
 export interface Pattern {
-    slug : string;
-    title : string;
-    category : string;
-    description : string ;
-    problem : string;
-    principle : string ;
-    example : string ;
-    advantages : string[];
-    limitations : string[];
-    useCases : string[];
+  slug: string;
+  title: string;
+  category: string;
+  description: string;
+  problem: string;
+  principle: string;
+  example: string;
+  advantages: string[];
+  limitations: [string];
+  useCases: [string];
 }
