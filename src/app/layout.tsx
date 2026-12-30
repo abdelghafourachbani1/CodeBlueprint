@@ -17,8 +17,7 @@ const geistMono = Geist_Mono({
 
 
 export const metadata: Metadata = {
-    metadataBase: new URL("locallhost:3000"),
-
+metadataBase: new URL("http://localhost:3000"),
   title: {
     default: "CodeBlueprint | Learn Design Patterns",
     template: "%s | CodeBlueprint",

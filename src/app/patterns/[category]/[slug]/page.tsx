@@ -72,10 +72,7 @@ export default async function PatternPage({
     notFound();
   }
 
-  const pageUrl = new URL(
-    `/patterns/${category}/${slug}`,
-    "https://your-production-domain.com"
-  ).toString();
+  const pageUrl = new URL(`/patterns/${category}/${slug}`,"localhost:3000").toString();
 
   const jsonLd = {
     "@context": "https://schema.org",
