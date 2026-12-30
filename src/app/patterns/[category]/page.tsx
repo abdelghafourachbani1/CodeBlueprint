@@ -12,9 +12,7 @@ interface CategoryPageProps {
   }>;
 }
 
-export default async function CategoryPage({
-  params,
-}: CategoryPageProps) {
+export default async function CategoryPage({params,}: CategoryPageProps) {
   const { category: categorySlug } = await params;
 
   const category = getCategoryBySlug(categorySlug);

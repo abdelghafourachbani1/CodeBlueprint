@@ -6,19 +6,35 @@ import {
   getPatternBySlug,
   getCategoryBySlug,
 } from "@/lib/patterns";
+import type { Metadata } from "next";
 
 interface PatternPageProps {
   params: Promise<{
     category: string;
     slug: string;
   }>;
-}
+};
 
 export function generateStaticParams() {
   return getAllPatterns().map((pattern) => ({
     category: pattern.category,
     slug: pattern.slug,
   }));
+}
+
+
+export async function generateMetadata({params,}: PatternPageProps): Promise<Metadata> {
+  const { category, slug } = await params;
+  const pattern = getPatternBySlug(slug);
+
+  if (!pattern || pattern.category !== category) {
+    notFound();
+  }
+
+  return {
+    title: `${pattern.title} Design Pattern Explained`,
+    description: pattern.description,
+  };
 }
 
 export default async function PatternPage({

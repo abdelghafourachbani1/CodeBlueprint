@@ -1,6 +1,13 @@
 
 import Link from "next/link";
 import { getAllPatterns, getCategoryBySlug } from "@/lib/patterns";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Design Patterns Catalogue",
+  description:
+    "Browse six essential software design patterns, explore their categories, and discover practical TypeScript implementations.",
+};
 
 export default function PatternsPage() {
   const patterns = getAllPatterns();

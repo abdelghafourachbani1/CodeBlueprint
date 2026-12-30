@@ -1,6 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { categories } from "@/data/categories";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Learn Design Patterns with TypeScript",
+  description:
+    "Explore Creational, Structural, and Behavioral design patterns with clear explanations and practical TypeScript examples.",
+};
 
 export default function Home() {
   return (

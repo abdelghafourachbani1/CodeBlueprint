@@ -14,11 +14,16 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+
 export const metadata: Metadata = {
-  title: "Learn Design Patterns with TypeScript | CodeBlueprint",
+  title: {
+    default: "CodeBlueprint | Learn Design Patterns",
+    template: "%s | CodeBlueprint",
+  },
   description:
     "Learn software design patterns through clear explanations, practical TypeScript examples, and guides covering Creational, Structural, and Behavioral patterns.",
 };
+
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
