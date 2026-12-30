@@ -1,0 +1,70 @@
+
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import {
+  getAllPatterns,
+  getPatternBySlug,
+  getCategoryBySlug,
+} from "@/lib/patterns";
+
+interface PatternPageProps {
+  params: Promise<{
+    category: string;
+    slug: string;
+  }>;
+}
+
+export function generateStaticParams() {
+  return getAllPatterns().map((pattern) => ({
+    category: pattern.category,
+    slug: pattern.slug,
+  }));
+}
+
+export default async function PatternPage({
+  params,
+}: PatternPageProps) {
+  const { category, slug } = await params;
+
+  const pattern = getPatternBySlug(slug);
+
+  // Check if the pattern exists and belongs to this category
+  if (!pattern || pattern.category !== category) {
+    notFound();
+  }
+
+  const categoryData = getCategoryBySlug(category);
+
+  if (!categoryData) {
+    notFound();
+  }
+
+  return (
+    <main className="mx-auto w-full max-w-5xl px-6 py-16">
+
+      <article className="mt-10">
+
+        <span className="text-sm font-medium text-blue-600 dark:text-blue-400">
+          {categoryData.title}
+        </span>
+
+        <h1 className="mt-4 text-4xl font-bold text-black dark:text-white">
+          {pattern.title}
+        </h1>
+
+        <p className="mt-6 max-w-3xl text-lg leading-8 text-zinc-600 dark:text-zinc-400">
+          {pattern.description}
+        </p>
+
+      </article>
+
+      <Link
+        href={`/patterns/${category}`}
+        className="mt-10 inline-block text-blue-600 hover:underline"
+      >
+        ← Back to {categoryData.title}
+      </Link>
+
+    </main>
+  );
+}

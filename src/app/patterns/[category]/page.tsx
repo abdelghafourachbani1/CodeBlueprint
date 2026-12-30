@@ -5,7 +5,6 @@ import {
   getCategoryBySlug,
   getPatternsByCategory,
 } from "@/lib/patterns";
-import Breadcrumbs from "@/components/Breadcrumbs";
 
 interface CategoryPageProps {
   params: Promise<{
@@ -28,14 +27,6 @@ export default async function CategoryPage({
 
   return (
     <main className="mx-auto w-full max-w-6xl px-6 py-16">
-
-      <Breadcrumbs
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Design Patterns", href: "/patterns" },
-          { label: category.title },
-        ]}
-      />
 
       <section className="mb-12 mt-8">
         <h1 className="text-4xl font-bold text-black dark:text-white">
