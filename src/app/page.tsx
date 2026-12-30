@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: "Learn Design Patterns with TypeScript",
   description:
     "Explore Creational, Structural, and Behavioral design patterns with clear explanations and practical TypeScript examples.",
+  alternates: {
+    canonical: "/patterns",
+  },
 };
 
 export default function Home() {

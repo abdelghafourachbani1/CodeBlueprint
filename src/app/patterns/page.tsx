@@ -6,7 +6,20 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Design Patterns Catalogue",
   description:
-    "Browse six essential software design patterns, explore their categories, and discover practical TypeScript implementations.",
+    "Browse essential software design patterns and explore practical TypeScript implementations.",
+
+  alternates: {
+    canonical: "/patterns",
+  },
+
+  openGraph: {
+    title: "Design Patterns Catalogue | CodeBlueprint",
+    description:
+      "Browse essential software design patterns and explore practical TypeScript implementations.",
+    url: "/patterns",
+    siteName: "CodeBlueprint",
+    type: "website",
+  },
 };
 
 export default function PatternsPage() {

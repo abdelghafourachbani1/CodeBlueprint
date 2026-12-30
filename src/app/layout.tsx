@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
+import type { Metadata } from "next";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,6 +17,8 @@ const geistMono = Geist_Mono({
 
 
 export const metadata: Metadata = {
+    metadataBase: new URL("locallhost:3000"),
+
   title: {
     default: "CodeBlueprint | Learn Design Patterns",
     template: "%s | CodeBlueprint",

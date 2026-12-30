@@ -23,17 +23,35 @@ export function generateStaticParams() {
 }
 
 
-export async function generateMetadata({params,}: PatternPageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PatternPageProps): Promise<Metadata> {
   const { category, slug } = await params;
+
   const pattern = getPatternBySlug(slug);
 
   if (!pattern || pattern.category !== category) {
     notFound();
   }
 
+  const title = `${pattern.title} Design Pattern Explained`;
+  const description = pattern.description;
+  const url = `/patterns/${category}/${slug}`;
+
   return {
-    title: `${pattern.title} Design Pattern Explained`,
-    description: pattern.description,
+    title,
+    description,
+    alternates: {
+      canonical: url,
+    },
+
+    openGraph: {
+      title: `${title} | CodeBlueprint`,
+      description,
+      url,
+      siteName: "CodeBlueprint",
+      type: "article",
+    },
   };
 }
 
