@@ -13,7 +13,7 @@ interface PatternPageProps {
     category: string;
     slug: string;
   }>;
-};
+}
 
 export function generateStaticParams() {
   return getAllPatterns().map((pattern) => ({
@@ -21,7 +21,6 @@ export function generateStaticParams() {
     slug: pattern.slug,
   }));
 }
-
 
 export async function generateMetadata({
   params,
@@ -41,6 +40,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+
     alternates: {
       canonical: url,
     },
@@ -62,7 +62,6 @@ export default async function PatternPage({
 
   const pattern = getPatternBySlug(slug);
 
-  // Check if the pattern exists and belongs to this category
   if (!pattern || pattern.category !== category) {
     notFound();
   }
@@ -73,11 +72,37 @@ export default async function PatternPage({
     notFound();
   }
 
+  const pageUrl = new URL(
+    `/patterns/${category}/${slug}`,
+    "https://your-production-domain.com"
+  ).toString();
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+
+    headline: pattern.title,
+    description: pattern.description,
+
+    author: {
+      "@type": "Organization",
+      name: "CodeBlueprint",
+    },
+
+    publisher: {
+      "@type": "Organization",
+      name: "CodeBlueprint",
+    },
+
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": pageUrl,
+    },
+  };
+
   return (
     <main className="mx-auto w-full max-w-5xl px-6 py-16">
-
       <article className="mt-10">
-
         <span className="text-sm font-medium text-blue-600 dark:text-blue-400">
           {categoryData.title}
         </span>
@@ -89,7 +114,6 @@ export default async function PatternPage({
         <p className="mt-6 max-w-3xl text-lg leading-8 text-zinc-600 dark:text-zinc-400">
           {pattern.description}
         </p>
-
       </article>
 
       <Link
@@ -99,6 +123,12 @@ export default async function PatternPage({
         ← Back to {categoryData.title}
       </Link>
 
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
     </main>
   );
 }
