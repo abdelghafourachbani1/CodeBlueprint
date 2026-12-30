@@ -26,10 +26,10 @@ export default function PatternsPage() {
   const patterns = getAllPatterns();
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-6 py-16">
+    <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
 
       {/* Page introduction */}
-      <section className="mb-12">
+      <section className="motion-enter mb-12">
         <h1 className="text-4xl font-bold tracking-tight text-black dark:text-white">
           Design Patterns
         </h1>
@@ -45,13 +45,14 @@ export default function PatternsPage() {
       <section>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
 
-          {patterns.map((pattern) => {
+          {patterns.map((pattern, index) => {
             const category = getCategoryBySlug(pattern.category);
 
             return (
               <article
                 key={pattern.slug}
-                className="flex flex-col rounded-xl border border-zinc-200 p-6 dark:border-zinc-800"
+                style={{ animationDelay: `${Math.min(index * 55, 440)}ms` }}
+                className="motion-enter motion-card flex flex-col rounded-xl border border-zinc-200 p-6 dark:border-zinc-800"
               >
                 <span className="mb-3 text-sm font-medium text-zinc-500">
                   {category?.title ?? pattern.category}
@@ -78,6 +79,6 @@ export default function PatternsPage() {
         </div>
       </section>
 
-    </main>
+    </div>
   );
 }

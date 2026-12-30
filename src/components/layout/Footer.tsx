@@ -18,7 +18,7 @@ export default function Footer() {
         </div>
 
         {/* Navigation */}
-        <nav className="flex flex-wrap gap-6 mb-8">
+        <nav aria-label="Footer navigation" className="flex flex-wrap gap-6 mb-8">
           <Link href="/" className="text-sm text-gray-600 hover:text-blue-600">
             Home
           </Link>

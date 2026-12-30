@@ -98,8 +98,8 @@ export default async function PatternPage({
   };
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-6 py-16">
-      <article className="mt-10">
+    <div className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+      <article className="motion-enter mt-4 sm:mt-10">
         <span className="text-sm font-medium text-blue-600 dark:text-blue-400">
           {categoryData.title}
         </span>
@@ -126,6 +126,6 @@ export default async function PatternPage({
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-    </main>
+    </div>
   );
 }

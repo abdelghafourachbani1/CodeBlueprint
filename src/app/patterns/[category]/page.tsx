@@ -24,9 +24,9 @@ export default async function CategoryPage({params,}: CategoryPageProps) {
   const patterns = getPatternsByCategory(categorySlug);
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-6 py-16">
+    <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
 
-      <section className="mb-12 mt-8">
+      <section className="motion-enter mb-12 mt-4 sm:mt-8">
         <h1 className="text-4xl font-bold text-black dark:text-white">
           {category.title}
         </h1>
@@ -43,10 +43,11 @@ export default async function CategoryPage({params,}: CategoryPageProps) {
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
 
-          {patterns.map((pattern) => (
+          {patterns.map((pattern, index) => (
             <article
               key={pattern.slug}
-              className="flex flex-col rounded-xl border border-zinc-200 p-6 dark:border-zinc-800"
+              style={{ animationDelay: `${Math.min(index * 55, 440)}ms` }}
+              className="motion-enter motion-card flex flex-col rounded-xl border border-zinc-200 p-6 dark:border-zinc-800"
             >
               <h3 className="text-xl font-semibold text-black dark:text-white">
                 {pattern.title}
@@ -75,6 +76,6 @@ export default async function CategoryPage({params,}: CategoryPageProps) {
         ← Back to all patterns
       </Link>
 
-    </main>
+    </div>
   );
 }
